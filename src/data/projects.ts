@@ -21,7 +21,16 @@ export const projects: Project[] = [
     image: "/images/projects/jontrolagbe.png",
     type: "Solo",
     myPart: "I built the full project: design, client, server, payments.",
-    stack: ["Next.js", "TypeScript", "React", "Node.js", "Express", "MongoDB", "Better Auth", "Stripe"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Better Auth",
+      "Stripe",
+    ],
     description:
       "A marketplace where customers find and rent equipment, and owners list and manage their own. It has customer, owner and admin roles, and every owner listing is approved by an admin first. Customers can search, filter by category, price and availability, save favourites, book, and pay with Stripe.",
     liveUrl: "https://jontrolagbe.vercel.app",
@@ -46,7 +55,15 @@ export const projects: Project[] = [
     image: "/images/projects/kindcircle.png",
     type: "Solo",
     myPart: "I built the full project: client, server and login.",
-    stack: ["Next.js", "React", "Tailwind CSS", "DaisyUI", "Better Auth", "Express", "MongoDB"],
+    stack: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "DaisyUI",
+      "Better Auth",
+      "Express",
+      "MongoDB",
+    ],
     description:
       "A community platform to find, create and join local social-service events like cleanups, clothing drives and tree planting. Users can manage their own events, search and filter upcoming ones, join with one click, and see the events they joined.",
     liveUrl: "https://kindcircle-client-inky.vercel.app",
@@ -69,7 +86,8 @@ export const projects: Project[] = [
     tagline: "Missions powered by real NASA data",
     image: "/images/projects/mission-control-jr.png",
     type: "Team",
-    myPart: "Team project for NASA Space Apps 2026. I worked on the AI mission, The Greenhouse Promise.",
+    myPart:
+      "Team project for NASA Space Apps 2026. I worked on the AI mission, The Greenhouse Promise.",
     stack: [], // add the real stack here, for example "React", "Netlify"
     description:
       "A set of missions built on real NASA data for the NASA Space Apps Challenge 2026. The Greenhouse Promise is the AI mission, about growing plants in space.",
@@ -92,12 +110,24 @@ export const projects: Project[] = [
     tagline: "AMD Developer Hackathon ACT III prototype",
     image: "/images/projects/act-iii.png",
     type: "Team",
-    myPart: "I built the frontend: dashboard, upload screen, approval screen, login and Docker setup.",
-    stack: ["Next.js", "React", "TypeScript", "Docker", "FastAPI", "LangGraph", "Supabase", "ChromaDB", "Groq"],
+    myPart:
+      "I built the frontend: dashboard, upload screen, approval screen, login and Docker setup.",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Docker",
+      "FastAPI",
+      "LangGraph",
+      "Supabase",
+      "ChromaDB",
+      "Groq",
+    ],
     description:
       "An AI agent for factories. Staff upload a photo, sensor data or a document. The agent finds defects, checks company SOP documents, suggests an action, and a human approves or rejects it before any task is created.",
     liveUrl: "https://act-iii-hackathon-prototype.vercel.app/",
-    clientRepo: "https://github.com/jannatmalaika01-alt/ACT-III-Hackathon-Prototype",
+    clientRepo:
+      "https://github.com/jannatmalaika01-alt/ACT-III-Hackathon-Prototype",
     challenges: [
       "The backend kept changing while I built the screens, so I connected to the real APIs early and fixed breaks fast.",
       "A judge must understand the screen in seconds. I added clear loading, error, success and low-confidence states.",
@@ -109,5 +139,19 @@ export const projects: Project[] = [
       "Role-based approvals",
       "A history of past decisions",
     ],
+  },
+  {
+    slug: "tom24-xai",
+    name: "Tom24 XAI App",
+    tagline: "WRITE ONE LINE HERE",
+    image: "/images/projects/tom24-xai.png",
+    type: "Team", // change to "Solo" if you built it alone
+    myPart: "WRITE YOUR EXACT PART HERE",
+    stack: ["Python"], // add the real libraries
+    description: "WRITE 2 OR 3 TRUE SENTENCES HERE",
+    liveUrl: "PASTE LIVE LINK AFTER YOU DEPLOY",
+    clientRepo: "https://github.com/FayroSyrup/Tom24_xai_app",
+    challenges: ["WRITE 2 TO 3 REAL CHALLENGES"],
+    future: ["WRITE REAL FUTURE PLANS"],
   },
 ];

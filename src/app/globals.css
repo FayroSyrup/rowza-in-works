@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
+/* Colors: lavender base, baby pink, baby blue, sunset yellow for tiny highlights */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --lav-50: #f3e9f9;
+  --lav-200: #c8b1d6;
+  --lav-400: #9b7bb6;
+  --lav-600: #6c468a;
+  --lav-900: #381e4d;
+  --ink: #2a1540;
+  --pink: #f9c6dd;
+  --blue: #bfd9ff;
+  --sun: #ffd27a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: #e6d9f2;
+  min-height: 100vh;
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Soft colour fusion behind everything. Fixed layer so it stays smooth on phones */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(50rem 40rem at 8% 0%, rgba(249, 198, 221, 0.9), transparent 60%),
+    radial-gradient(50rem 40rem at 95% 8%, rgba(191, 217, 255, 0.9), transparent 60%),
+    radial-gradient(55rem 45rem at 85% 55%, rgba(155, 123, 182, 0.55), transparent 60%),
+    radial-gradient(50rem 40rem at 0% 70%, rgba(200, 177, 214, 0.85), transparent 60%),
+    radial-gradient(55rem 35rem at 50% 105%, rgba(255, 210, 122, 0.55), transparent 60%);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+}
+
+/* Glass card. Add rounded-3xl in the markup for the corners */
+.glass {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 32px rgba(108, 70, 138, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--lav-600), var(--lav-400));
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(108, 70, 138, 0.35);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: var(--lav-900);
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--lav-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
 }

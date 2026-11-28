@@ -1,7 +1,7 @@
 // Basic info used all over the site. Change it here, not in the components.
 export const site = {
   name: "Fayroz Tasnim Rowza",
-  title: "Junior MERN-Stack AI Engineer",
+    title: "Junior AI Engineer",
   subtitle: "Junior MERN-Stack Developer",
   email: "fayroztasnim@gmail.com",
   // Leave empty to hide. Fill in only if you want it public.

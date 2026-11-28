@@ -1,23 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  FaArrowLeft,
-  FaArrowUpRightFromSquare,
-  FaGithub,
-} from "react-icons/fa6";
+import { FaArrowLeft, FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
 import { projects } from "@/data/projects";
+
+// Allow this page to wait for params. Pages are still built ahead by generateStaticParams.
+export const instant = false;
 
 // Build one page for every project at build time
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
@@ -44,10 +39,7 @@ export default async function ProjectPage({
         ) : (
           <div
             className="flex h-full w-full items-center justify-center text-6xl font-bold"
-            style={{
-              background:
-                "linear-gradient(135deg, var(--lav-200), var(--pink))",
-            }}
+            style={{ background: "linear-gradient(135deg, var(--lav-200), var(--pink))" }}
           >
             {project.name.charAt(0)}
           </div>
@@ -56,23 +48,13 @@ export default async function ProjectPage({
 
       <div className="mt-6 flex flex-wrap gap-3">
         {project.liveUrl ? (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-          >
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
             Live Project <FaArrowUpRightFromSquare size={14} />
           </a>
         ) : (
           <span className="chip">Live link coming soon</span>
         )}
-        <a
-          href={project.clientRepo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-ghost"
-        >
+        <a href={project.clientRepo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
           <FaGithub /> GitHub (Client)
         </a>
       </div>
@@ -80,10 +62,7 @@ export default async function ProjectPage({
       <section className="glass mt-8 rounded-3xl p-6">
         <h2 className="mb-2 text-xl font-semibold">About this project</h2>
         <p>{project.description}</p>
-        <p
-          className="mt-3 text-sm font-medium"
-          style={{ color: "var(--lav-600)" }}
-        >
+        <p className="mt-3 text-sm font-medium" style={{ color: "var(--lav-600)" }}>
           My part: {project.myPart}
         </p>
       </section>

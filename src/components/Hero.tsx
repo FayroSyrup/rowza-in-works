@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { site } from "@/data/site";
+import ParticleName from "./ParticleName";
 
 export default function Hero() {
   const socials = [
@@ -12,13 +13,17 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-32 sm:px-6 md:grid-cols-2 md:pt-40"
+      className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-28 sm:px-6 md:grid-cols-2 md:pt-36"
     >
+      {/* The name is drawn with particles. The real heading stays for screen readers */}
+      <div className="md:col-span-2">
+        <h1 className="sr-only">{site.name}</h1>
+        <ParticleName text="FAYROZ ROWZA" />
+      </div>
+
       <div>
         <span className="chip">Open to entry-level AI and MERN roles</span>
-        <p className="mt-6 text-lg">Hello, I am</p>
-        <h1 className="text-4xl font-bold leading-tight sm:text-6xl">{site.name}</h1>
-        <p className="mt-3 text-xl font-semibold" style={{ color: "var(--lav-600)" }}>
+        <p className="mt-6 text-xl font-semibold" style={{ color: "var(--lav-600)" }}>
           {site.title}
         </p>
         <p className="text-lg opacity-80">{site.subtitle}</p>
@@ -27,7 +32,6 @@ export default function Hero() {
           understand.
         </p>
 
-        {/* View and download the resume in one click */}
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
             View Resume

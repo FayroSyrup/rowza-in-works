@@ -42,34 +42,35 @@ const stars = [
   { left: "30%", top: "88%", delay: "1.7s", color: "#8fb8ff" },
 ];
 
-export default function CodeBackdrop() {
-  // Each line starts typing after the one before it is finished
-  let time = 0.5;
+// Work out the length and start time of every line once, outside the component.
+// Each line starts typing after the one before it is finished.
+const timedLines = lines.reduce<{ line: Seg[]; len: number; delay: number }[]>((all, line) => {
+  const len = Math.max(
+    line.reduce((n, seg) => n + seg[0].length, 0),
+    1,
+  );
+  const prev = all[all.length - 1];
+  const delay = prev ? prev.delay + prev.len * 0.045 + 0.2 : 0.5;
+  return [...all, { line, len, delay }];
+}, []);
 
+export default function CodeBackdrop() {
   return (
     <div className="code-backdrop" aria-hidden="true">
       <div className="code-block">
-        {lines.map((line, i) => {
-          const len = Math.max(
-            line.reduce((n, seg) => n + seg[0].length, 0),
-            1,
-          );
-          const delay = time;
-          time += len * 0.045 + 0.2;
-          return (
-            <span
-              key={i}
-              className="code-line"
-              style={{ ["--len" as string]: len, animationDelay: `${delay}s` }}
-            >
-              {line.map(([text, cls], j) => (
-                <span key={j} className={`code-${cls}`}>
-                  {text}
-                </span>
-              ))}
-            </span>
-          );
-        })}
+        {timedLines.map(({ line, len, delay }, i) => (
+          <span
+            key={i}
+            className="code-line"
+            style={{ "--len": len, animationDelay: `${delay}s` } as React.CSSProperties}
+          >
+            {line.map(([text, cls], j) => (
+              <span key={j} className={`code-${cls}`}>
+                {text}
+              </span>
+            ))}
+          </span>
+        ))}
       </div>
 
       {stars.map((s, i) => (

@@ -18,7 +18,7 @@ export default function Hero() {
       {/* The name is drawn with particles. The real heading stays for screen readers */}
       <div className="md:col-span-2">
         <h1 className="sr-only">{site.name}</h1>
-        <ParticleName text="FAYROZ ROWZA" />
+        <ParticleName text="FAYROZ TASNIM ROWZA" />
       </div>
 
       <div>

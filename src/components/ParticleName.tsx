@@ -64,8 +64,15 @@ export default function ParticleName({ text }: { text: string }) {
     const build = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = host.clientWidth;
-      const lines = w < 600 ? text.split(" ") : [text];
-      h = Math.round(w < 600 ? w * 0.6 : w * 0.2);
+
+      // Wide screens: one line. Medium: two lines. Phones: one word per line
+      const words = text.split(" ");
+      let lines: string[];
+      if (w >= 900) lines = [text];
+      else if (w >= 560) lines = [words.slice(0, 2).join(" "), words.slice(2).join(" ")];
+      else lines = words;
+      h = Math.round(w >= 900 ? w * 0.13 : w >= 560 ? w * 0.3 : w * 0.78);
+
       cv.width = w * dpr;
       cv.height = h * dpr;
       cv.style.width = `${w}px`;
@@ -159,7 +166,7 @@ export default function ParticleName({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <div ref={wrap} className="min-h-[120px] w-full">
+    <div ref={wrap} className="min-h-[100px] w-full">
       <canvas ref={canvas} aria-hidden="true" style={{ touchAction: "pan-y", display: "block" }} />
     </div>
   );

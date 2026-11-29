@@ -2,9 +2,13 @@
 
 import { useEffect, useRef } from "react";
 
+// Things that get the camera focus corners
+const TARGETS = "a, button, .glass, [data-focus]";
+
 export default function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
+  const focus = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // No custom cursor on touch screens or when people want less motion
@@ -18,53 +22,84 @@ export default function Cursor() {
     let y = -100;
     let rx = -100;
     let ry = -100;
-    let last = 0;
     let frame = 0;
+    let target: Element | null = null;
 
-    // Small sparkle that falls away from the pointer
-    const sparkle = (px: number, py: number) => {
-      const s = document.createElement("span");
-      s.className = "sparkle";
-      s.style.left = `${px}px`;
-      s.style.top = `${py}px`;
-      s.style.setProperty("--dx", `${(Math.random() - 0.5) * 40}px`);
-      s.style.setProperty("--dy", `${Math.random() * 30 + 10}px`);
-      s.addEventListener("animationend", () => s.remove());
-      document.body.appendChild(s);
+    // Burst of rays around a click on empty space
+    const rays = (px: number, py: number) => {
+      const box = document.createElement("span");
+      box.className = "ray-burst";
+      box.style.left = `${px}px`;
+      box.style.top = `${py}px`;
+      for (let i = 0; i < 14; i++) {
+        const r = document.createElement("i");
+        r.className = "ray";
+        r.style.setProperty("--a", `${i * (360 / 14)}deg`);
+        box.appendChild(r);
+      }
+      box.addEventListener("animationend", (e) => {
+        if (e.target === box) box.remove();
+      });
+      document.body.appendChild(box);
     };
 
     const onMove = (e: MouseEvent) => {
       x = e.clientX;
       y = e.clientY;
       if (dot.current) dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      const now = performance.now();
-      if (now - last > 50) {
-        last = now;
-        sparkle(x, y);
-      }
+
+      // Small things (buttons, links) win over the big card they sit in
+      const t = e.target instanceof Element ? e.target : null;
+      const small = t?.closest("a, button") ?? null;
+      let found = small ?? t?.closest(TARGETS) ?? null;
+      // No frame around the whole navbar bar
+      if (found && !small && found.closest("header")) found = null;
+      target = found;
+      ring.current?.classList.toggle("cursor-hover", Boolean(small));
     };
 
-    // The ring grows over links and buttons
-    const onOver = (e: MouseEvent) => {
-      const hot = (e.target as Element).closest("a, button");
-      ring.current?.classList.toggle("cursor-hover", Boolean(hot));
+    // Click on empty space: rays. Click on a card or button: nothing extra
+    const onClick = (e: MouseEvent) => {
+      const t = e.target instanceof Element ? e.target : null;
+      if (t && t.closest(TARGETS)) return;
+      rays(e.clientX, e.clientY);
     };
 
-    // The ring follows the dot a little late, which feels soft
+    const onLeave = () => {
+      target = null;
+    };
+
     const loop = () => {
+      // The ring follows the dot a little late
       rx += (x - rx) * 0.16;
       ry += (y - ry) * 0.16;
       if (ring.current) ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+
+      // The focus corners follow the thing under the pointer, even while scrolling
+      const f = focus.current;
+      if (f) {
+        if (target && target.isConnected) {
+          const r = target.getBoundingClientRect();
+          f.style.opacity = "1";
+          f.style.transform = `translate3d(${r.left - 6}px, ${r.top - 6}px, 0)`;
+          f.style.width = `${r.width + 12}px`;
+          f.style.height = `${r.height + 12}px`;
+        } else {
+          f.style.opacity = "0";
+        }
+      }
       frame = requestAnimationFrame(loop);
     };
 
     window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseover", onOver);
+    window.addEventListener("click", onClick);
+    document.documentElement.addEventListener("mouseleave", onLeave);
     frame = requestAnimationFrame(loop);
 
     return () => {
       window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mouseover", onOver);
+      window.removeEventListener("click", onClick);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
       cancelAnimationFrame(frame);
       document.documentElement.classList.remove("has-cursor");
     };
@@ -72,6 +107,12 @@ export default function Cursor() {
 
   return (
     <>
+      <div ref={focus} className="focus-frame" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
       <div ref={ring} className="cursor-ring" aria-hidden="true" />
       <div ref={dot} className="cursor-dot" aria-hidden="true" />
     </>

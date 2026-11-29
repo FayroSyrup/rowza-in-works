@@ -317,3 +317,81 @@ html.has-cursor * { cursor: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .wall, .wall-ring, .wall-flash { display: none; }
 }
+/* Camera focus corners around the thing under the pointer */
+.focus-frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9997;
+  transition: opacity 0.15s, transform 0.12s ease-out, width 0.12s ease-out, height 0.12s ease-out;
+}
+.focus-frame i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--lav-600);
+  filter: drop-shadow(0 0 4px rgba(255, 210, 122, 0.9));
+}
+.focus-frame i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.focus-frame i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.focus-frame i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.focus-frame i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+/* Small cross in the middle, like a camera */
+.focus-frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  opacity: 0.5;
+  background:
+    linear-gradient(var(--lav-600), var(--lav-600)) center / 100% 2px no-repeat,
+    linear-gradient(var(--lav-600), var(--lav-600)) center / 2px 100% no-repeat;
+}
+
+/* Rays when you click empty space */
+.ray-burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9998;
+  animation: burst-life 0.7s linear forwards;
+}
+@keyframes burst-life { to { opacity: 0; } }
+.ray-burst::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--lav-400);
+  animation: pulse 0.5s ease-out forwards;
+}
+@keyframes pulse { to { transform: scale(2.4); opacity: 0; } }
+.ray {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: 16px;
+  border-radius: 2px;
+  transform-origin: 50% 0;
+  background: linear-gradient(var(--sun), rgba(249, 198, 221, 0));
+  animation: ray-out 0.7s ease-out forwards;
+}
+.ray:nth-child(even) {
+  background: linear-gradient(var(--pink), rgba(191, 217, 255, 0));
+}
+@keyframes ray-out {
+  from { transform: rotate(var(--a)) translateY(8px) scaleY(0.3); }
+  to { transform: rotate(var(--a)) translateY(52px) scaleY(1.2); }
+}

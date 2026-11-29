@@ -160,24 +160,4 @@ export const projects: Project[] = [
       "Add more ways to view the explanations",
     ],
   },
-    {
-    slug: "tom24-xai",
-    name: "Tom24 XAI App",
-    tagline: "A Python app built around Explainable AI",
-    type: "Solo", // change to "Team" if others worked on it
-    myPart: "I built and maintain this project.", // change if this is not true
-    stack: ["Python"], // add the real libraries from requirements.txt
-    description:
-      "A Python application that explores Explainable AI (XAI), which means showing why an AI model made a certain decision. The code and setup steps are in the GitHub repository.",
-    clientRepo: "https://github.com/FayroSyrup/Tom24_xai_app",
-    challenges: [
-      "Explaining a model decision in a way a normal user can follow.",
-      "Keeping the app simple while the model behind it is complex.",
-    ],
-    future: [
-      "Deploy a live demo",
-      "Support more models",
-      "Add more ways to view the explanations",
-    ],
-  },
 ];

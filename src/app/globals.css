@@ -395,3 +395,78 @@ html.has-cursor * { cursor: none !important; }
   from { transform: rotate(var(--a)) translateY(8px) scaleY(0.3); }
   to { transform: rotate(var(--a)) translateY(52px) scaleY(1.2); }
 }
+/* Button that turns the living wall on and off. Shown only when the page has walls */
+.wall-toggle {
+  display: none;
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lav-900);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html.has-walls .wall-toggle { display: block; }
+.wall-toggle .wt-off { display: none; }
+html.walls-off .wall-toggle .wt-on { display: none; }
+html.walls-off .wall-toggle .wt-off { display: inline; }
+/* Journey: the stage stays on screen while the camera moves over the plane */
+.journey {
+  position: relative;
+  height: 550vh;
+}
+.journey-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.journey-plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  border-radius: 48px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.22);
+  background-image: radial-gradient(rgba(108, 70, 138, 0.28) 2px, transparent 2px);
+  background-size: 40px 40px;
+}
+.journey-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 40px;
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lav-600);
+  pointer-events: none;
+}
+.journey-bar {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 16px;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(108, 70, 138, 0.18);
+}
+.journey-bar > div {
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--lav-600), var(--pink), var(--sun));
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey { height: auto; }
+  .journey-stage { position: relative; }
+}

@@ -170,3 +170,53 @@ html.has-cursor * { cursor: none !important; }
 @keyframes spark {
   to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
 }
+/* Typing code background */
+.code-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.35;
+}
+.code-block {
+  position: absolute;
+  top: 7rem;
+  left: 4%;
+  font: 13px/1.9 ui-monospace, "Cascadia Code", Consolas, monospace;
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent);
+  mask-image: linear-gradient(90deg, #000 45%, transparent);
+}
+.code-line {
+  display: block;
+  width: 0;
+  overflow: hidden;
+  white-space: pre;
+  animation: typing calc(var(--len) * 0.045s) steps(var(--len)) forwards;
+}
+@keyframes typing {
+  to { width: calc(var(--len) * 1ch); }
+}
+.code-k { color: #c2468a; }
+.code-v { color: #6c468a; }
+.code-s { color: #3b6fd1; }
+.code-c { color: #b58900; }
+.code-p { color: #4a3566; }
+
+.twinkle {
+  position: absolute;
+  font-size: 22px;
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@media (max-width: 767px) {
+  .code-block { font-size: 11px; left: 3%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-line { width: auto; animation: none; }
+  .twinkle { animation: none; opacity: 0.6; }
+}

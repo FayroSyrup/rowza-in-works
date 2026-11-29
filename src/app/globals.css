@@ -122,3 +122,51 @@ html { scrollbar-color: var(--lav-400) transparent; scrollbar-width: thin; }
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
 }
+/* Custom cursor, only active when Cursor.tsx adds has-cursor */
+html.has-cursor,
+html.has-cursor * { cursor: none !important; }
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--lav-600);
+  box-shadow: 0 0 12px 3px rgba(155, 123, 182, 0.8);
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid rgba(108, 70, 138, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+  transition: width 0.2s, height 0.2s, margin 0.2s, background 0.2s, border-color 0.2s;
+}
+.cursor-ring.cursor-hover {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  background: rgba(255, 210, 122, 0.25);
+  border-color: var(--sun);
+}
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  z-index: 9998;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, var(--pink) 50%, transparent 70%);
+  animation: spark 0.7s ease-out forwards;
+}
+@keyframes spark {
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+}

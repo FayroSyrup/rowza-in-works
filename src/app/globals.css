@@ -94,3 +94,31 @@ h1, h2, h3 {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+/* Kamui style: the colour layer is bigger than the screen and drifts slowly */
+body::before {
+  inset: -25%;
+  animation: drift 45s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes drift {
+  from { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
+  to { transform: translate3d(3%, 3%, 0) rotate(8deg) scale(1.1); }
+}
+
+/* Sunny glow on the main button when you hover */
+.btn-primary:hover {
+  box-shadow: 0 8px 28px rgba(255, 210, 122, 0.55), 0 6px 20px rgba(108, 70, 138, 0.35);
+}
+
+/* Lavender scrollbar */
+html { scrollbar-color: var(--lav-400) transparent; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--lav-400), var(--pink));
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}

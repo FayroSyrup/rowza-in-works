@@ -1,4 +1,6 @@
-// Wrapper so every section has the same spacing and heading style
+import Reveal from "./Reveal";
+
+// Wrapper so every section has the same spacing, heading style and wall reveal
 export default function Section({
   id,
   eyebrow,
@@ -12,11 +14,13 @@ export default function Section({
 }) {
   return (
     <section id={id} className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-      <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: "var(--lav-600)" }}>
-        {eyebrow}
-      </p>
-      <h2 className="mb-10 mt-1 text-3xl font-bold sm:text-4xl">{title}</h2>
-      {children}
+      <Reveal>
+        <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: "var(--lav-600)" }}>
+          {eyebrow}
+        </p>
+        <h2 className="mb-10 mt-1 text-3xl font-bold sm:text-4xl">{title}</h2>
+        {children}
+      </Reveal>
     </section>
   );
 }

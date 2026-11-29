@@ -220,3 +220,100 @@ html.has-cursor * { cursor: none !important; }
   .code-line { width: auto; animation: none; }
   .twinkle { animation: none; opacity: 0.6; }
 }
+/* Wall reveal. --r is the size of the hole, and it is animated */
+@property --r {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+.reveal {
+  position: relative;
+  --r: 0px;
+  --cy: 9rem;
+  transition: --r 1.8s cubic-bezier(0.65, 0, 0.25, 1);
+}
+.reveal.is-open { --r: 160%; }
+
+.wall {
+  position: absolute;
+  inset: -1.5rem;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 2rem;
+  background: linear-gradient(180deg, #2d1646, #4a2a6b);
+  -webkit-mask-image: radial-gradient(circle at 50% var(--cy), transparent var(--r), #000 calc(var(--r) + 1px));
+  mask-image: radial-gradient(circle at 50% var(--cy), transparent var(--r), #000 calc(var(--r) + 1px));
+}
+.wall-text {
+  width: 110%;
+  font: 16px/18px ui-monospace, Consolas, monospace;
+  letter-spacing: 0.25em;
+  word-break: break-all;
+  color: rgba(200, 177, 214, 0.55);
+  animation: wall-shift 8s ease-in-out infinite alternate;
+}
+@keyframes wall-shift {
+  to { transform: translateX(-8%); }
+}
+
+/* TV scanline ring around the edge of the hole */
+.wall-ring {
+  position: absolute;
+  inset: -1.5rem;
+  z-index: 21;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.6) 0 2px,
+    rgba(155, 123, 182, 0.3) 2px 5px
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at 50% var(--cy),
+    transparent calc(var(--r) - 70px),
+    #000 calc(var(--r) - 70px),
+    #000 var(--r),
+    transparent var(--r)
+  );
+  mask-image: radial-gradient(
+    circle at 50% var(--cy),
+    transparent calc(var(--r) - 70px),
+    #000 calc(var(--r) - 70px),
+    #000 var(--r),
+    transparent var(--r)
+  );
+}
+
+/* Sudden sparkle when the wall opens */
+.wall-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  display: flex;
+  justify-content: center;
+  padding-top: 8rem;
+  font-size: 3rem;
+  letter-spacing: 1rem;
+  color: #fff;
+  text-shadow: 0 0 24px var(--sun), 0 0 48px var(--pink);
+  opacity: 0;
+  pointer-events: none;
+}
+.reveal.is-open .wall-flash { animation: flash 0.9s ease-out 0.2s; }
+@keyframes flash {
+  0% { opacity: 0; transform: scale(0.6); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+
+/* After it opens, hide the layers for good */
+.reveal.is-open .wall,
+.reveal.is-open .wall-ring,
+.reveal.is-open .wall-flash { animation-fill-mode: forwards; }
+.reveal.is-open .wall,
+.reveal.is-open .wall-ring { animation: gone 0s linear 2s forwards; }
+@keyframes gone { to { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wall, .wall-ring, .wall-flash { display: none; }
+}
